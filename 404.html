@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="mk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 | дедсек</title>
+<meta name="description" content="Страницата не постои.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f3f7f4">
+<script>
+  (function () {
+    var t = "light";
+    try { if (localStorage.getItem("theme") === "dark") t = "dark"; } catch (e) {}
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <span><a href="/"><b>root@<span data-i18n="brand">дедсек</span></b></a>:~$</span>
+    <span class="right">
+      <span id="clock"></span>
+      <span class="seg" role="group" aria-label="Тема / Theme">
+        <button type="button" data-theme-btn="light" aria-pressed="true" aria-label="Светла тема" title="Светла тема">&#9788;</button>
+        <button type="button" data-theme-btn="dark" aria-pressed="false" aria-label="Темна тема" title="Темна тема">&#9790;</button>
+      </span>
+      <span class="seg" role="group" aria-label="Јазик / Language">
+        <button type="button" data-lang="mk" aria-pressed="true" lang="mk">МК</button>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+      </span>
+    </span>
+  </div>
+
+  <h1 data-t="404">404</h1>
+  <p class="sub"><span id="typed"></span><span class="cursor"></span></p>
+  <p data-i18n="msg">Страницата што ја барате не постои или е преместена.</p>
+  <div class="cta">
+    <a class="btn primary" href="/" data-i18n="home">Почетна</a>
+    <a class="btn" href="/projects/wsr/">WSR</a>
+  </div>
+
+  <footer>&copy; <span id="year">2026</span> <span data-i18n="brand">дедсек</span></footer>
+</div>
+<script>
+  window.PAGE_T = {
+    mk: { typed: "грешка: страницата не е пронајдена" },
+    en: {
+      docTitle: "404 | dedsec",
+      docDesc: "This page does not exist.",
+      typed: "error: page not found",
+      msg: "The page you are looking for does not exist or has moved.",
+      home: "Home"
+    }
+  };
+</script>
+<script src="/assets/site.js"></script>
+</body>
+</html>
