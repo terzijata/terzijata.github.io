@@ -19,8 +19,14 @@
   body::after { content:""; position:fixed; inset:0; pointer-events:none; z-index:9;
     background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.75)); }
   .wrap { max-width:860px; margin:0 auto; padding:48px 16px 80px; }
-  .bar { color:var(--dim); font-size:13px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; border-bottom:1px solid #12301f; padding-bottom:10px; }
+  .bar { color:var(--dim); font-size:13px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; border-bottom:1px solid #12301f; padding-bottom:10px; }
   .bar b { color:var(--neon); font-weight:400; }
+  .bar .right { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  .lang { display:inline-flex; border:1px solid #14402a; }
+  .lang button { font:inherit; font-size:12px; letter-spacing:.08em; background:transparent; color:var(--dim); border:0; padding:2px 10px; cursor:pointer; }
+  .lang button + button { border-left:1px solid #14402a; }
+  .lang button:hover, .lang button:focus-visible { color:var(--neon); outline:none; }
+  .lang button[aria-pressed="true"] { color:var(--bg); background:var(--neon); }
   h1 { font-size:clamp(56px,16vw,128px); line-height:1; margin:40px 0 4px; color:var(--neon); letter-spacing:.04em; position:relative; text-shadow:0 0 18px rgba(0,255,156,.55); }
   h1::before, h1::after { content:attr(data-t); position:absolute; left:0; top:0; width:100%; overflow:hidden; }
   h1::before { color:var(--neon); transform:translate(3px,0); clip-path:inset(0 0 60% 0); animation:g1 3.2s infinite steps(1); text-shadow:none; }
@@ -43,57 +49,159 @@
   .list a:hover { color:var(--neon); border-color:var(--neon); }
   .list div { padding:4px 0; }
   .list span { color:var(--dim); display:inline-block; min-width:92px; }
-  .stack { display:flex; flex-wrap:wrap; gap:8px; }
-  .stack span { border:1px solid #14402a; padding:2px 10px; font-size:14px; color:var(--fg); }
   footer { margin-top:64px; color:var(--dim); font-size:13px; border-top:1px solid #12301f; padding-top:14px; }
   @media (prefers-reduced-motion:reduce) { h1::before,h1::after,.cursor { animation:none; } .card { transition:none; } }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="bar"><span><b>root@дедсек</b>:~$</span><span id="clock">на линија</span></div>
+  <div class="bar">
+    <span><b>root@<span data-i18n="brand">дедсек</span></b>:~$</span>
+    <span class="right">
+      <span id="clock"></span>
+      <span class="lang" role="group" aria-label="Јазик / Language">
+        <button type="button" data-lang="mk" aria-pressed="true" lang="mk">МК</button>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+      </span>
+    </span>
+  </div>
 
-  <h1 data-t="ДедСек">ДедСек</h1>
+  <h1 id="title" data-t="ДедСек">ДедСек</h1>
   <p class="sub"><span id="typed"></span><span class="cursor"></span></p>
 
-  <h2>за нас</h2>
-  <p><b>дедсек</b> изработува софтвер по мерка за бизниси. Од нула, без шаблони, без непотребни зависности. Типот на апликацијата не е ограничување.</p>
-  <p>Опишете ни што ви треба.</p>
+  <h2 data-i18n="h_about">за нас</h2>
+  <p data-i18n="about1"><b>дедсек</b> изработува софтвер по мерка за бизниси. Од нула, без шаблони, без непотребни зависности. Типот на апликацијата не е ограничување.</p>
+  <p data-i18n="about2">Опишете ни што ви треба.</p>
 
-  <h2>проекти</h2>
+  <h2 data-i18n="h_projects">проекти</h2>
   <div class="grid">
     <a class="card" href="https://dominik.mk/" target="_blank" rel="noopener">
-      <div class="tag">Веб продавница</div>
+      <div class="tag" data-i18n="dom_tag">Веб продавница</div>
       <div class="name">dominik.mk</div>
-      <p>Веб-страница за продавница за гуми и бандажи во Велес.</p>
-      <span class="go">[ отвори dominik.mk &rarr; ]</span>
+      <p data-i18n="dom_text">Веб-страница за продавница за гуми и бандажи во Велес.</p>
+      <span class="go">[ <span data-i18n="open">отвори</span> dominik.mk &rarr; ]</span>
     </a>
     <a class="card" href="https://retrace-addon.store/" target="_blank" rel="noopener">
-      <div class="tag">Додаток за прелистувач</div>
+      <div class="tag" data-i18n="ret_tag">Додаток за прелистувач</div>
       <div class="name">retrace-addon.store</div>
-      <p>Страница за производот Retrace add-on.</p>
-      <span class="go">[ отвори retrace-addon.store &rarr; ]</span>
+      <p data-i18n="ret_text">Страница за производот Retrace add-on.</p>
+      <span class="go">[ <span data-i18n="open">отвори</span> retrace-addon.store &rarr; ]</span>
+    </a>
+    <a class="card" href="https://terzijata.gumroad.com/wsr" target="_blank" rel="noopener">
+      <div class="tag" data-i18n="wsr_tag">Апликација за Windows</div>
+      <div class="name">WSR</div>
+      <p data-i18n="wsr_text">Windows Sound Relay: звукот од вашиот компјутер на секој звучник.</p>
+      <span class="go">[ <span data-i18n="open">отвори</span> WSR &rarr; ]</span>
     </a>
   </div>
 
-  <h2>контакт</h2>
+  <h2 data-i18n="h_contact">контакт</h2>
   <div class="list">
-    <div><span>е-пошта</span><a href="mailto:teodor@pm.me">teodor@pm.me</a></div>
+    <div><span data-i18n="email">е-пошта</span><a href="mailto:teodor@pm.me">teodor@pm.me</a></div>
   </div>
 
-  <footer>&copy; <span id="year">2026</span> дедсек</footer>
+  <footer>&copy; <span id="year">2026</span> <span data-i18n="brand">дедсек</span></footer>
 </div>
 <script>
   (function () {
-    var text = "Софтвер по мерка.";
-    var el = document.getElementById("typed");
-    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) { el.textContent = text; }
-    else { var i = 0; (function tick() { el.textContent = text.slice(0, ++i); if (i < text.length) setTimeout(tick, 38); })(); }
-    document.getElementById("year").textContent = new Date().getFullYear();
+    var T = {
+      mk: {
+        docTitle: "дедсек | софтвер по мерка",
+        docDesc: "дедсек изработува софтвер по мерка за бизниси.",
+        title: "ДедСек",
+        typed: "Софтвер по мерка.",
+        brand: "дедсек",
+        h_about: "за нас",
+        about1: "<b>дедсек</b> изработува софтвер по мерка за бизниси. Од нула, без шаблони, без непотребни зависности. Типот на апликацијата не е ограничување.",
+        about2: "Опишете ни што ви треба.",
+        h_projects: "проекти",
+        dom_tag: "Веб продавница",
+        dom_text: "Веб-страница за продавница за гуми и бандажи во Велес.",
+        ret_tag: "Додаток за прелистувач",
+        ret_text: "Страница за производот Retrace add-on.",
+        wsr_tag: "Апликација за Windows",
+        wsr_text: "Windows Sound Relay: звукот од вашиот компјутер на секој звучник.",
+        open: "отвори",
+        h_contact: "контакт",
+        email: "е-пошта"
+      },
+      en: {
+        docTitle: "dedsec | custom software",
+        docDesc: "dedsec builds custom software for businesses.",
+        title: "DedSec",
+        typed: "Custom software.",
+        brand: "dedsec",
+        h_about: "about",
+        about1: "<b>dedsec</b> builds custom software for businesses. From scratch, no templates, no needless dependencies. The type of app is no limit.",
+        about2: "Tell us what you need.",
+        h_projects: "projects",
+        dom_tag: "Online store",
+        dom_text: "Website for a tire and wheel shop in Veles.",
+        ret_tag: "Browser extension",
+        ret_text: "Product page for the Retrace add-on.",
+        wsr_tag: "Windows app",
+        wsr_text: "Windows Sound Relay: your PC's sound on every speaker.",
+        open: "open",
+        h_contact: "contact",
+        email: "email"
+      }
+    };
+
+    var lang = "mk";
+    var typed = document.getElementById("typed");
     var clock = document.getElementById("clock");
-    function t() { clock.textContent = "на линија // " + new Date().toLocaleTimeString([], { hour12: false }); }
-    t(); setInterval(t, 1000);
+    var h1 = document.getElementById("title");
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var typeTimer = null;
+
+    function typeOut(text) {
+      clearTimeout(typeTimer);
+      if (reduce) { typed.textContent = text; return; }
+      var i = 0;
+      (function tick() { typed.textContent = text.slice(0, ++i); if (i < text.length) typeTimer = setTimeout(tick, 38); })();
+    }
+
+    function tickClock() { clock.textContent = new Date().toLocaleTimeString([], { hour12: false }); }
+
+    function setLang(l, save) {
+      if (!T[l]) l = "mk";
+      lang = l;
+      var d = T[l];
+      document.documentElement.lang = l;
+      document.title = d.docTitle;
+      var meta = document.querySelector('meta[name="description"]');
+      if (meta) meta.setAttribute("content", d.docDesc);
+      h1.textContent = d.title;
+      h1.setAttribute("data-t", d.title);
+      var els = document.querySelectorAll("[data-i18n]");
+      for (var i = 0; i < els.length; i++) {
+        var k = els[i].getAttribute("data-i18n");
+        if (d[k] != null) els[i].innerHTML = d[k];
+      }
+      var btns = document.querySelectorAll(".lang button");
+      for (var j = 0; j < btns.length; j++) btns[j].setAttribute("aria-pressed", btns[j].getAttribute("data-lang") === l ? "true" : "false");
+      typeOut(d.typed);
+      tickClock();
+      if (save) { try { localStorage.setItem("lang", l); } catch (e) {} }
+    }
+
+    var start = null;
+    var q = /[?&]lang=(mk|en)\b/.exec(location.search);
+    if (q) start = q[1];
+    if (!start) { try { start = localStorage.getItem("lang"); } catch (e) {} }
+    if (!start) {
+      var nav = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+      start = /^(mk|sr|bg|hr|bs|sl)/i.test(nav) ? "mk" : "en";
+    }
+
+    var buttons = document.querySelectorAll(".lang button");
+    for (var b = 0; b < buttons.length; b++) {
+      buttons[b].addEventListener("click", function () { setLang(this.getAttribute("data-lang"), true); });
+    }
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    setLang(start, false);
+    setInterval(tickClock, 1000);
   })();
 </script>
 </body>
