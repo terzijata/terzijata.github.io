@@ -5,29 +5,46 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>дедсек | софтвер по мерка</title>
 <meta name="description" content="дедсек изработува софтвер по мерка за бизниси.">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#f3f7f4">
+<script>
+  (function () {
+    var t = "light";
+    try { if (localStorage.getItem("theme") === "dark") t = "dark"; } catch (e) {}
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap&subset=cyrillic" rel="stylesheet">
 <style>
-  :root { --bg:#050806; --fg:#c8ffd9; --dim:#6f9a80; --neon:#00ff9c; --cyan:#00e5ff; --warn:#ff2e63; }
+  :root, :root[data-theme="light"] {
+    --bg:#f3f7f4; --fg:#0d2a1b; --dim:#4f7360; --neon:#007a47; --cyan:#006a85;
+    --line:#b7d4c3; --line2:#cfe3d7; --card:rgba(0,122,71,.04); --glow:rgba(0,122,71,.22); --hover:rgba(0,122,71,.15);
+    --scan:rgba(0,0,0,.035); --vig:rgba(0,0,0,.07);
+    color-scheme:light;
+  }
+  :root[data-theme="dark"] {
+    --bg:#050806; --fg:#c8ffd9; --dim:#6f9a80; --neon:#00ff9c; --cyan:#00e5ff;
+    --line:#14402a; --line2:#12301f; --card:rgba(0,255,156,.03); --glow:rgba(0,255,156,.55); --hover:rgba(0,255,156,.2);
+    --scan:rgba(0,0,0,.28); --vig:rgba(0,0,0,.75);
+    color-scheme:dark;
+  }
   * { box-sizing:border-box; }
-  html { color-scheme:dark; }
   body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 "JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace; min-height:100vh; }
   body::before { content:""; position:fixed; inset:0; pointer-events:none; z-index:10;
-    background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px); }
+    background:repeating-linear-gradient(0deg,var(--scan) 0 1px,transparent 1px 3px); }
   body::after { content:""; position:fixed; inset:0; pointer-events:none; z-index:9;
-    background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.75)); }
+    background:radial-gradient(ellipse at center,transparent 55%,var(--vig)); }
   .wrap { max-width:860px; margin:0 auto; padding:48px 16px 80px; }
-  .bar { color:var(--dim); font-size:13px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; border-bottom:1px solid #12301f; padding-bottom:10px; }
+  .bar { color:var(--dim); font-size:13px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; border-bottom:1px solid var(--line2); padding-bottom:10px; }
   .bar b { color:var(--neon); font-weight:400; }
   .bar .right { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
-  .lang { display:inline-flex; border:1px solid #14402a; }
-  .lang button { font:inherit; font-size:12px; letter-spacing:.08em; background:transparent; color:var(--dim); border:0; padding:2px 10px; cursor:pointer; }
-  .lang button + button { border-left:1px solid #14402a; }
-  .lang button:hover, .lang button:focus-visible { color:var(--neon); outline:none; }
-  .lang button[aria-pressed="true"] { color:var(--bg); background:var(--neon); }
-  h1 { font-size:clamp(56px,16vw,128px); line-height:1; margin:40px 0 4px; color:var(--neon); letter-spacing:.04em; position:relative; text-shadow:0 0 18px rgba(0,255,156,.55); }
+  .seg { display:inline-flex; border:1px solid var(--line); }
+  .seg button { font:inherit; font-size:12px; letter-spacing:.08em; background:transparent; color:var(--dim); border:0; padding:2px 10px; cursor:pointer; line-height:1.6; }
+  .seg button + button { border-left:1px solid var(--line); }
+  .seg button:hover, .seg button:focus-visible { color:var(--neon); outline:none; }
+  .seg button[aria-pressed="true"] { color:var(--bg); background:var(--neon); }
+  h1 { font-size:clamp(56px,16vw,128px); line-height:1; margin:40px 0 4px; color:var(--neon); letter-spacing:.04em; position:relative; text-shadow:0 0 18px var(--glow); }
   h1::before, h1::after { content:attr(data-t); position:absolute; left:0; top:0; width:100%; overflow:hidden; }
   h1::before { color:var(--neon); transform:translate(3px,0); clip-path:inset(0 0 60% 0); animation:g1 3.2s infinite steps(1); text-shadow:none; }
   h1::after { color:var(--neon); transform:translate(-3px,0); clip-path:inset(60% 0 0 0); animation:g2 2.7s infinite steps(1); text-shadow:none; }
@@ -40,8 +57,8 @@
   h2::before { content:"> "; color:var(--neon); }
   p { margin:0 0 14px; max-width:62ch; }
   .grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); }
-  .card { display:block; border:1px solid #14402a; background:rgba(0,255,156,.03); padding:18px; color:inherit; text-decoration:none; position:relative; transition:border-color .15s, box-shadow .15s, transform .15s; }
-  .card:hover, .card:focus-visible { border-color:var(--neon); box-shadow:0 0 22px rgba(0,255,156,.2); transform:translateY(-2px); outline:none; }
+  .card { display:block; border:1px solid var(--line); background:var(--card); padding:18px; color:inherit; text-decoration:none; position:relative; transition:border-color .15s, box-shadow .15s, transform .15s; }
+  .card:hover, .card:focus-visible { border-color:var(--neon); box-shadow:0 0 22px var(--hover); transform:translateY(-2px); outline:none; }
   .card .tag { color:var(--dim); font-size:12px; letter-spacing:.1em; text-transform:uppercase; }
   .card .name { color:var(--neon); font-size:20px; margin:4px 0 8px; }
   .card .go { color:var(--cyan); font-size:13px; }
@@ -49,7 +66,7 @@
   .list a:hover { color:var(--neon); border-color:var(--neon); }
   .list div { padding:4px 0; }
   .list span { color:var(--dim); display:inline-block; min-width:92px; }
-  footer { margin-top:64px; color:var(--dim); font-size:13px; border-top:1px solid #12301f; padding-top:14px; }
+  footer { margin-top:64px; color:var(--dim); font-size:13px; border-top:1px solid var(--line2); padding-top:14px; }
   @media (prefers-reduced-motion:reduce) { h1::before,h1::after,.cursor { animation:none; } .card { transition:none; } }
 </style>
 </head>
@@ -59,7 +76,11 @@
     <span><b>root@<span data-i18n="brand">дедсек</span></b>:~$</span>
     <span class="right">
       <span id="clock"></span>
-      <span class="lang" role="group" aria-label="Јазик / Language">
+      <span class="seg theme" role="group" aria-label="Тема / Theme">
+        <button type="button" data-theme-btn="light" aria-pressed="true" aria-label="Светла тема / Light mode" title="Light">&#9788;</button>
+        <button type="button" data-theme-btn="dark" aria-pressed="false" aria-label="Темна тема / Dark mode" title="Dark">&#9790;</button>
+      </span>
+      <span class="seg lang" role="group" aria-label="Јазик / Language">
         <button type="button" data-lang="mk" aria-pressed="true" lang="mk">МК</button>
         <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
       </span>
@@ -198,6 +219,21 @@
     for (var b = 0; b < buttons.length; b++) {
       buttons[b].addEventListener("click", function () { setLang(this.getAttribute("data-lang"), true); });
     }
+
+    function setTheme(t, save) {
+      if (t !== "dark") t = "light";
+      document.documentElement.setAttribute("data-theme", t);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", t === "dark" ? "#050806" : "#f3f7f4");
+      var tb = document.querySelectorAll("[data-theme-btn]");
+      for (var i = 0; i < tb.length; i++) tb[i].setAttribute("aria-pressed", tb[i].getAttribute("data-theme-btn") === t ? "true" : "false");
+      if (save) { try { localStorage.setItem("theme", t); } catch (e) {} }
+    }
+    var themeBtns = document.querySelectorAll("[data-theme-btn]");
+    for (var k = 0; k < themeBtns.length; k++) {
+      themeBtns[k].addEventListener("click", function () { setTheme(this.getAttribute("data-theme-btn"), true); });
+    }
+    setTheme(document.documentElement.getAttribute("data-theme"), false);
 
     document.getElementById("year").textContent = new Date().getFullYear();
     setLang(start, false);
