@@ -4,103 +4,108 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>дедсек | софтвер по мерка</title>
-<meta name="description" content="дедсек изработува софтвер по мерка за бизниси.">
+<meta name="description" content="дедсек изработува софтвер по мерка за бизниси. Од нула, без шаблони, без непотребни зависности.">
 <link rel="canonical" href="https://terzijata.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="дедсек">
 <meta property="og:title" content="дедсек | софтвер по мерка">
-<meta property="og:description" content="дедсек изработува софтвер по мерка за бизниси.">
+<meta property="og:description" content="дедсек изработува софтвер по мерка за бизниси. Од нула, без шаблони, без непотребни зависности.">
 <meta property="og:url" content="https://terzijata.github.io/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="дедсек | софтвер по мерка">
-<meta name="twitter:description" content="дедсек изработува софтвер по мерка за бизниси.">
-<meta name="theme-color" content="#f3f7f4">
-<script>
-  (function () {
-    var t = "light";
-    try { if (localStorage.getItem("theme") === "dark") t = "dark"; } catch (e) {}
-    document.documentElement.setAttribute("data-theme", t);
-  })();
-</script>
+<meta name="twitter:description" content="дедсек изработува софтвер по мерка за бизниси. Од нула, без шаблони, без непотребни зависности.">
+<meta name="theme-color" content="#06090a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap&subset=cyrillic" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=1">
+<script>try{var s=null;try{s=localStorage.getItem("theme")}catch(e){}document.documentElement.setAttribute("data-theme",s==="light"?"light":"dark")}catch(e){}</script>
 </head>
 <body>
 <div class="wrap">
-  <div class="bar">
-    <span><b>root@<span data-i18n="brand">дедсек</span></b>:~$</span>
-    <span class="right">
-      <span id="clock"></span>
-      <span class="seg" role="group" aria-label="Тема / Theme">
-        <button type="button" data-theme-btn="light" aria-pressed="true" aria-label="Светла тема" title="Светла тема">&#9788;</button>
-        <button type="button" data-theme-btn="dark" aria-pressed="false" aria-label="Темна тема" title="Темна тема">&#9790;</button>
-      </span>
-      <span class="seg" role="group" aria-label="Јазик / Language">
-        <button type="button" data-lang="mk" aria-pressed="true" lang="mk">МК</button>
-        <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
-      </span>
+  <nav class="rv" style="animation-delay:.05s">
+    <a class="logo" href="/" data-i18n="k1">дед<i>/</i>сек</a>
+    <span class="nav-r">
+      <span class="pill" role="group" aria-label="Тема"><button data-th="light" aria-pressed="false" aria-label="Светла тема / Light theme" title="Светла тема / Light theme"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></button><button data-th="dark" aria-pressed="true" aria-label="Темна тема / Dark theme" title="Темна тема / Dark theme"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z"/></svg></button></span>
+      <span class="pill" role="group" aria-label="Јазик / Language"><button data-lang="mk" aria-pressed="true" lang="mk">МК</button><button data-lang="en" aria-pressed="false" lang="en">EN</button></span>
     </span>
-  </div>
+  </nav>
 
-  <h1 data-i18n="title" data-t="ДедСек">ДедСек</h1>
-  <p class="sub"><span id="typed"></span><span class="cursor"></span></p>
+  <header class="hero">
+    <div class="eyebrow rv" style="animation-delay:.15s" data-i18n="k8">мал тим · софтвер по мерка</div>
+    <h1 class="rv" style="animation-delay:.25s" data-i18n="k9">Го градиме<br>она што <span class="g" data-t="ви треба.">ви треба.</span></h1>
+    <p class="lead rv" style="animation-delay:.4s" data-i18n="k10"><b>дедсек</b> изработува софтвер по мерка за бизниси. Од нула, без шаблони, без непотребни зависности. Типот на апликацијата не е ограничување.</p>
+    <div class="cta rv" style="animation-delay:.55s">
+      <a class="btn p" href="#contact" data-i18n="k11">Опишете ни го проектот</a>
+      <a class="btn" href="#projects" data-i18n="k12">Погледнете проекти</a>
+    </div>
+    <div class="ticker rv" style="animation-delay:.7s" aria-hidden="true"><span data-i18n="k13">веб · десктоп · додатоци за прелистувач · автоматизација · од нула · без шаблони · без непотребни зависности · веб · десктоп · додатоци за прелистувач · автоматизација ·</span></div>
+  </header>
 
-  <h2 data-i18n="h_about">за нас</h2>
-  <p data-i18n="about1"><b>дедсек</b> изработува софтвер по мерка за бизниси. Од нула, без шаблони, без непотребни зависности. Типот на апликацијата не е ограничување.</p>
-  <p data-i18n="about2">Опишете ни што ви треба.</p>
+  <section id="projects">
+    <div class="sh"><span class="n">01</span><h2 data-i18n="k14">проекти</h2></div>
+    <div class="tiles">
+      <a class="tile lead-t rv" style="animation-delay:.8s" href="/work/wsr/">
+        <div class="art scene s-wsr" aria-hidden="true">
+        <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+          <g class="links"><path d="M200,150 L84,78"/><path d="M200,150 L316,78"/><path d="M200,150 L84,222"/><path d="M200,150 L316,222"/></g>
+          <circle r="3.2" class="pkt"><animateMotion dur="2.4s" repeatCount="indefinite" path="M200,150 L84,78"/></circle><circle r="3.2" class="pkt"><animateMotion dur="2.4s" repeatCount="indefinite" path="M200,150 L316,78"/></circle><circle r="3.2" class="pkt"><animateMotion dur="2.4s" repeatCount="indefinite" path="M200,150 L84,222"/></circle><circle r="3.2" class="pkt"><animateMotion dur="2.4s" repeatCount="indefinite" path="M200,150 L316,222"/></circle>
+          <circle cx="200" cy="150" r="40" class="halo"/><circle cx="200" cy="150" r="40" class="halo h2"/>
+          <circle cx="200" cy="150" r="38" class="core-c"/><text x="200" y="158" class="core-t" text-anchor="middle">WSR</text>
+          <g transform="translate(70,70)"><rect x="-22" y="-32" width="44" height="64" rx="9" class="spk"/><circle cx="0" cy="11" r="13" class="spk-c"/><circle cx="0" cy="11" r="5" class="spk-d"/><circle cx="0" cy="-15" r="4.5" class="spk-c"/><g class="arcs" transform="scale(1,1)"><path d="M30,-14 q11,14 0,28"/><path d="M40,-24 q18,24 0,48"/><path d="M50,-34 q25,34 0,68"/></g></g><g transform="translate(330,70)"><rect x="-22" y="-32" width="44" height="64" rx="9" class="spk"/><circle cx="0" cy="11" r="13" class="spk-c"/><circle cx="0" cy="11" r="5" class="spk-d"/><circle cx="0" cy="-15" r="4.5" class="spk-c"/><g class="arcs" transform="scale(-1,1)"><path d="M30,-14 q11,14 0,28"/><path d="M40,-24 q18,24 0,48"/><path d="M50,-34 q25,34 0,68"/></g></g><g transform="translate(70,230)"><rect x="-22" y="-32" width="44" height="64" rx="9" class="spk"/><circle cx="0" cy="11" r="13" class="spk-c"/><circle cx="0" cy="11" r="5" class="spk-d"/><circle cx="0" cy="-15" r="4.5" class="spk-c"/><g class="arcs" transform="scale(1,1)"><path d="M30,-14 q11,14 0,28"/><path d="M40,-24 q18,24 0,48"/><path d="M50,-34 q25,34 0,68"/></g></g><g transform="translate(330,230)"><rect x="-22" y="-32" width="44" height="64" rx="9" class="spk"/><circle cx="0" cy="11" r="13" class="spk-c"/><circle cx="0" cy="11" r="5" class="spk-d"/><circle cx="0" cy="-15" r="4.5" class="spk-c"/><g class="arcs" transform="scale(-1,1)"><path d="M30,-14 q11,14 0,28"/><path d="M40,-24 q18,24 0,48"/><path d="M50,-34 q25,34 0,68"/></g></g>
+          <g class="chips" font-family="IBM Plex Mono" font-size="9"><text x="48" y="118">BT 212 ms</text><text x="300" y="118">USB 212 ms</text><text x="44" y="278">WIRED 212 ms</text><text x="298" y="278">HDMI 212 ms</text></g>
+          <g class="eq" transform="translate(166,252)"><rect x="0" y="-18" width="3" height="18" rx="1.5" style="--i:0"/><rect x="5" y="-18" width="3" height="18" rx="1.5" style="--i:1"/><rect x="10" y="-18" width="3" height="18" rx="1.5" style="--i:2"/><rect x="15" y="-18" width="3" height="18" rx="1.5" style="--i:3"/><rect x="20" y="-18" width="3" height="18" rx="1.5" style="--i:4"/><rect x="25" y="-18" width="3" height="18" rx="1.5" style="--i:5"/><rect x="30" y="-18" width="3" height="18" rx="1.5" style="--i:6"/><rect x="35" y="-18" width="3" height="18" rx="1.5" style="--i:7"/><rect x="40" y="-18" width="3" height="18" rx="1.5" style="--i:8"/><rect x="45" y="-18" width="3" height="18" rx="1.5" style="--i:9"/><rect x="50" y="-18" width="3" height="18" rx="1.5" style="--i:10"/><rect x="55" y="-18" width="3" height="18" rx="1.5" style="--i:11"/><rect x="60" y="-18" width="3" height="18" rx="1.5" style="--i:12"/><rect x="65" y="-18" width="3" height="18" rx="1.5" style="--i:13"/></g>
+        </svg>
+      </div>
+        <div class="body">
+          <span class="tag" data-i18n="k15">Апликација за Windows</span>
+          <h3>WSR</h3>
+          <p data-i18n="k16">Windows Sound Relay: звукот од вашиот компјутер на секој звучник. Bluetooth, жичен, USB и HDMI во еден синхронизиран систем.</p>
+          <span class="go" data-i18n="k7">детали</span>
+        </div>
+      </a>
+      <a class="tile rv" style="animation-delay:.9s" href="/work/dominik/">
+        <div class="art scene s-dom" aria-hidden="true">
+        <div class="cat">
+          <div class="row r1"><div class="track"><div class="pc tc"><span class="off">-30%</span><div class="sz">215/75<em>R16</em></div><div class="pr"><b>4.500 ден</b><small>74 EUR</small><s>6.400</s></div><i class="tr"></i></div><div class="pc tc"><span class="off">-30%</span><div class="sz">195/65<em>R16</em></div><div class="pr"><b>3.800 ден</b><small>62 EUR</small><s>5.440</s></div><i class="tr"></i></div><div class="pc tc"><span class="off">-30%</span><div class="sz">195/60<em>R16</em></div><div class="pr"><b>3.900 ден</b><small>64 EUR</small><s>5.540</s></div><i class="tr"></i></div><div class="pc tc"><span class="off">-30%</span><div class="sz">235/40<em>R18</em></div><div class="pr"><b>3.700 ден</b><small>61 EUR</small><s>5.250</s></div><i class="tr"></i></div><div class="pc tc"><span class="off">-30%</span><div class="sz">225/55<em>R17</em></div><div class="pr"><b>3.500 ден</b><small>57 EUR</small><s>5.000</s></div><i class="tr"></i></div><div class="pc tc"><span class="off">-30%</span><div class="sz">215/75<em>R16</em></div><div class="pr"><b>4.500 ден</b><small>74 EUR</small><s>6.400</s></div><i class="tr"></i></div><div class="pc tc"><span class="off">-30%</span><div class="sz">195/65<em>R16</em></div><div class="pr"><b>3.800 ден</b><small>62 EUR</small><s>5.440</s></div><i class="tr"></i></div><div class="pc tc"><span class="off">-30%</span><div class="sz">195/60<em>R16</em></div><div class="pr"><b>3.900 ден</b><small>64 EUR</small><s>5.540</s></div><i class="tr"></i></div><div class="pc tc"><span class="off">-30%</span><div class="sz">235/40<em>R18</em></div><div class="pr"><b>3.700 ден</b><small>61 EUR</small><s>5.250</s></div><i class="tr"></i></div><div class="pc tc"><span class="off">-30%</span><div class="sz">225/55<em>R17</em></div><div class="pr"><b>3.500 ден</b><small>57 EUR</small><s>5.000</s></div><i class="tr"></i></div></div></div>
+          <div class="row r2"><div class="track"><div class="pc wc"><div class="sz">R17</div><div class="sp">5x112<br>ET45</div><span class="ok"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span></div><div class="pc wc"><div class="sz">R18</div><div class="sp">5x114.3<br>ET40</div><span class="ok"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span></div><div class="pc wc"><div class="sz">R16</div><div class="sp">4x100<br>ET38</div><span class="ok"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span></div><div class="pc wc"><div class="sz">R19</div><div class="sp">5x120<br>ET35</div><span class="ok"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span></div><div class="pc wc"><div class="sz">R17</div><div class="sp">5x108<br>ET42</div><span class="ok"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span></div><div class="pc wc"><div class="sz">R17</div><div class="sp">5x112<br>ET45</div><span class="ok"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span></div><div class="pc wc"><div class="sz">R18</div><div class="sp">5x114.3<br>ET40</div><span class="ok"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span></div><div class="pc wc"><div class="sz">R16</div><div class="sp">4x100<br>ET38</div><span class="ok"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span></div><div class="pc wc"><div class="sz">R19</div><div class="sp">5x120<br>ET35</div><span class="ok"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span></div><div class="pc wc"><div class="sz">R17</div><div class="sp">5x108<br>ET42</div><span class="ok"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span></div></div></div>
+        </div>
+      </div>
+        <div class="body"><span class="tag" data-i18n="k17">Веб продавница</span><h3 data-i18n="k18">Доминик Велес</h3><p data-i18n="k19">Онлајн продавница за гуми и бандажи, со визуелизатор што покажува како бандажот изгледа на вашето возило.</p><span class="go" data-i18n="k7">детали</span></div>
+      </a>
+      <a class="tile rv" style="animation-delay:1s" href="/work/retrace/">
+        <div class="art scene s-ret" aria-hidden="true">
+        <div class="rt">
+          <div class="rt-search"><svg viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.6"/><path d="M10.6 10.6 14 14"/></svg><span class="typ">lisbon hotel</span><i class="caret"></i></div>
+          <div class="rt-card c1"><i class="dot a"></i><div><b>Sourdough baking</b><small>3 tabs</small></div><span class="fav"><i></i><i></i><i></i></span></div>
+          <div class="rt-card c2 hit"><i class="dot b"></i><div><b>Lisbon trip</b><small>6 tabs &middot; Travel</small></div><span class="fav"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+          <div class="rt-card c3"><i class="dot c"></i><div><b>Pricing page v2</b><small>4 tabs</small></div><span class="fav"><i></i><i></i><i></i><i></i></span></div>
+        </div>
+      </div>
+        <div class="body"><span class="tag" data-i18n="k20">Додаток за прелистувач</span><h3>Retrace</h3><p data-i18n="k21">Ја прави историјата на прелистувачот корисна: сесии, Spaces и пребарување со свои зборови. За Chrome и Edge.</p><span class="go" data-i18n="k7">детали</span></div>
+      </a>
+    </div>
+  </section>
 
-  <h2 id="projects" data-i18n="projects">проекти</h2>
-  <div class="grid">
-    <a class="card" href="https://dominik.mk/" target="_blank" rel="noopener">
-      <div class="tag" data-i18n="dom_tag">Веб продавница</div>
-      <div class="name">dominik.mk</div>
-      <p data-i18n="dom_text">Веб-страница за продавница за гуми и бандажи во Велес.</p>
-      <span class="go">[ <span data-i18n="open">отвори</span> dominik.mk &rarr; ]</span>
-    </a>
-    <a class="card" href="https://retrace-addon.store/" target="_blank" rel="noopener">
-      <div class="tag" data-i18n="ret_tag">Додаток за прелистувач</div>
-      <div class="name">retrace-addon.store</div>
-      <p data-i18n="ret_text">Страница за производот Retrace add-on.</p>
-      <span class="go">[ <span data-i18n="open">отвори</span> retrace-addon.store &rarr; ]</span>
-    </a>
-    <a class="card" href="/projects/wsr/">
-      <div class="tag" data-i18n="wsr_tag">Апликација за Windows</div>
-      <div class="name">WSR</div>
-      <p data-i18n="wsr_text">Windows Sound Relay: звукот од вашиот компјутер на секој звучник.</p>
-      <span class="go">[ <span data-i18n="details">детали</span> &rarr; ]</span>
-    </a>
-  </div>
+  <section>
+    <div class="sh"><span class="n">02</span><h2 data-i18n="k22">протокол</h2></div>
+    <div class="steps">
+      <div class="step"><span>01</span><b data-i18n="k23">Сигнал</b><p data-i18n="k24">Кажете ни што ви треба. Останатото е наша работа.</p></div>
+      <div class="step"><span>02</span><b data-i18n="k25">Градба</b><p data-i18n="k26">Од нула, во јасни етапи. Без шаблони, без вишок.</p></div>
+      <div class="step"><span>03</span><b data-i18n="k27">Испорака</b><p data-i18n="k28">Добивате софтвер што работи, а ние остануваме зад него.</p></div>
+    </div>
+  </section>
 
-  <h2 data-i18n="h_contact">контакт</h2>
-  <div class="list">
-    <div><span data-i18n="email">е-пошта</span><a href="mailto:teodor@pm.me">teodor@pm.me</a></div>
-  </div>
+  <section id="contact">
+    <div class="contact">
+      <div><h2 data-i18n="k29">Испратете сигнал.</h2><p data-i18n="k30">Одговараме по е-пошта.</p></div>
+      <div class="mail"><a class="btn p" href="mailto:teodor@pm.me">teodor@pm.me</a><button class="btn" id="copy" type="button" style="background:none;cursor:pointer" data-i18n="k31">копирај</button></div>
+    </div>
+  </section>
 
-  <footer>&copy; <span id="year">2026</span> <span data-i18n="brand">дедсек</span></footer>
+  <footer><span data-i18n="k5">© 2026 дедсек</span><span data-i18n="k32">изработено од нула</span></footer>
 </div>
-<script>
-  window.PAGE_T = {
-    mk: { typed: "Софтвер по мерка." },
-    en: {
-      docTitle: "dedsec | custom software",
-      docDesc: "dedsec builds custom software for businesses.",
-      title: "DedSec",
-      typed: "Custom software.",
-      h_about: "about",
-      about1: "<b>dedsec</b> builds custom software for businesses. From scratch, no templates, no needless dependencies. The type of app is no limit.",
-      about2: "Tell us what you need.",
-      dom_tag: "Online store",
-      dom_text: "Website for a tire and wheel shop in Veles.",
-      ret_tag: "Browser extension",
-      ret_text: "Product page for the Retrace add-on.",
-      wsr_tag: "Windows app",
-      wsr_text: "Windows Sound Relay: your PC's sound on every speaker.",
-      open: "open"
-    }
-  };
-</script>
-<script src="/assets/site.js"></script>
+<script>window.PAGE_T={"en": {"k1": "ded<i>/</i>sec", "k2": "dark", "k3": "light", "k5": "© 2026 dedsec", "k7": "details", "docTitle": "dedsec | custom software", "k8": "small team · custom software", "k9": "We build<br>what <span class=\"g\" data-t=\"you need.\">you need.</span>", "k10": "<b>dedsec</b> builds custom software for businesses. From scratch, no templates, no needless dependencies. The type of app is no limit.", "k11": "Describe your project", "k12": "See the projects", "k13": "web · desktop · browser extensions · automation · from scratch · no templates · no needless dependencies · web · desktop · browser extensions · automation ·", "k14": "projects", "k15": "Windows app", "k16": "Windows Sound Relay: your PC's sound on every speaker. Bluetooth, wired, USB and HDMI in one synced system.", "k17": "Online store", "k18": "Dominik Veles", "k19": "Online shop for tires and wheels, with a visualizer that shows how a wheel looks on your vehicle.", "k20": "Browser extension", "k21": "Makes your browser history useful: sessions, Spaces and search in plain words. For Chrome and Edge.", "k22": "protocol", "k23": "Signal", "k24": "Tell us what you need. The rest is ours.", "k25": "Build", "k26": "From scratch, in clear stages. No templates, no excess.", "k27": "Deliver", "k28": "You get software that works, and we stay behind it.", "k29": "Send a signal.", "k30": "We reply by email.", "k31": "copy", "k32": "built from scratch", "docDesc": "dedsec builds custom software for businesses. From scratch, no templates, no needless dependencies."}};</script>
+<script src="/assets/site.js?v=1"></script>
 </body>
 </html>

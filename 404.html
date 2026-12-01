@@ -6,58 +6,35 @@
 <title>404 | дедсек</title>
 <meta name="description" content="Страницата не постои.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#f3f7f4">
-<script>
-  (function () {
-    var t = "light";
-    try { if (localStorage.getItem("theme") === "dark") t = "dark"; } catch (e) {}
-    document.documentElement.setAttribute("data-theme", t);
-  })();
-</script>
+<meta name="theme-color" content="#06090a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap&subset=cyrillic" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=1">
+<style>.nf{padding:72px 0 96px}.nf h1{font-size:clamp(72px,18vw,200px)}</style>
+<script>try{var s=null;try{s=localStorage.getItem("theme")}catch(e){}document.documentElement.setAttribute("data-theme",s==="light"?"light":"dark")}catch(e){}</script>
 </head>
 <body>
 <div class="wrap">
-  <div class="bar">
-    <span><a href="/"><b>root@<span data-i18n="brand">дедсек</span></b></a>:~$</span>
-    <span class="right">
-      <span id="clock"></span>
-      <span class="seg" role="group" aria-label="Тема / Theme">
-        <button type="button" data-theme-btn="light" aria-pressed="true" aria-label="Светла тема" title="Светла тема">&#9788;</button>
-        <button type="button" data-theme-btn="dark" aria-pressed="false" aria-label="Темна тема" title="Темна тема">&#9790;</button>
-      </span>
-      <span class="seg" role="group" aria-label="Јазик / Language">
-        <button type="button" data-lang="mk" aria-pressed="true" lang="mk">МК</button>
-        <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
-      </span>
+  <nav class="rv" style="animation-delay:.05s">
+    <a class="logo" href="/" data-i18n="k1">дед<i>/</i>сек</a>
+    <span class="nav-r">
+      <span class="pill" role="group" aria-label="Тема"><button data-th="light" aria-pressed="false" aria-label="Светла тема / Light theme" title="Светла тема / Light theme"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></button><button data-th="dark" aria-pressed="true" aria-label="Темна тема / Dark theme" title="Темна тема / Dark theme"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z"/></svg></button></span>
+      <span class="pill" role="group" aria-label="Јазик / Language"><button data-lang="mk" aria-pressed="true" lang="mk">МК</button><button data-lang="en" aria-pressed="false" lang="en">EN</button></span>
     </span>
-  </div>
-
-  <h1 data-t="404">404</h1>
-  <p class="sub"><span id="typed"></span><span class="cursor"></span></p>
-  <p data-i18n="msg">Страницата што ја барате не постои или е преместена.</p>
-  <div class="cta">
-    <a class="btn primary" href="/" data-i18n="home">Почетна</a>
-    <a class="btn" href="/projects/wsr/">WSR</a>
-  </div>
-
-  <footer>&copy; <span id="year">2026</span> <span data-i18n="brand">дедсек</span></footer>
+  </nav>
+  <header class="nf">
+    <div class="eyebrow rv" style="animation-delay:.15s" data-i18n="k2">грешка · сигналот не е пронајден</div>
+    <h1 class="rv" style="animation-delay:.25s"><span class="g" data-t="404">404</span></h1>
+    <p class="lead rv" style="animation-delay:.4s" data-i18n="k3">Страницата што ја барате не постои или е преместена.</p>
+    <div class="cta rv" style="animation-delay:.55s">
+      <a class="btn p" href="/" data-i18n="k4">Почетна</a>
+      <a class="btn" href="/#projects" data-i18n="k5">Проекти</a>
+    </div>
+  </header>
+  <footer><span data-i18n="k6">© 2026 дедсек</span></footer>
 </div>
-<script>
-  window.PAGE_T = {
-    mk: { typed: "грешка: страницата не е пронајдена" },
-    en: {
-      docTitle: "404 | dedsec",
-      docDesc: "This page does not exist.",
-      typed: "error: page not found",
-      msg: "The page you are looking for does not exist or has moved.",
-      home: "Home"
-    }
-  };
-</script>
-<script src="/assets/site.js"></script>
+<script>window.PAGE_T={"en": {"k1": "ded<i>/</i>sec", "docTitle": "404 | dedsec", "docDesc": "This page does not exist.", "k2": "error · signal not found", "k3": "The page you are looking for does not exist or has moved.", "k4": "Home", "k5": "Projects", "k6": "© 2026 dedsec"}};</script>
+<script src="/assets/site.js?v=1"></script>
 </body>
 </html>

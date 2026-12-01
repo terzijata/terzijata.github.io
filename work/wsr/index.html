@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="mk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WSR | дедсек</title>
+<meta name="description" content="WSR (Windows Sound Relay): звукот од вашиот компјутер на секој звучник, во синхрон. Bluetooth, жичен, USB и HDMI. Проект на дедсек.">
+<link rel="canonical" href="https://terzijata.github.io/work/wsr/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="дедсек">
+<meta property="og:title" content="WSR | дедсек">
+<meta property="og:description" content="WSR (Windows Sound Relay): звукот од вашиот компјутер на секој звучник, во синхрон. Bluetooth, жичен, USB и HDMI. Проект на дедсек.">
+<meta property="og:url" content="https://terzijata.github.io/work/wsr/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="WSR | дедсек">
+<meta name="twitter:description" content="WSR (Windows Sound Relay): звукот од вашиот компјутер на секој звучник, во синхрон. Bluetooth, жичен, USB и HDMI. Проект на дедсек.">
+<meta name="theme-color" content="#06090a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=1">
+<style>
+.back{font:500 13px "IBM Plex Mono",monospace;color:var(--dim);text-decoration:none}
+.back:hover{color:var(--accent)}
+.phero{padding:48px 0 40px}
+.phero h1{font-size:clamp(56px,13vw,140px)}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 0}
+.chip{font:500 12px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);color:var(--dim);padding:5px 12px;border-radius:999px}
+.stage{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg2);box-shadow:0 40px 80px -40px var(--glow)}
+.stage img{display:block;width:100%;height:auto}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feat{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:22px}
+.feat b{font-family:"Unbounded";font-weight:500;font-size:16px;display:block;margin-bottom:6px}
+.feat p{margin:0;color:var(--dim);font-size:15px}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.gal figure{margin:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--bg2)}
+.gal img{display:block;width:100%;height:auto;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{padding:12px 16px;font:500 12px "IBM Plex Mono",monospace;color:var(--dim);border-top:1px solid var(--line);letter-spacing:.06em;text-transform:uppercase;position:relative;background:var(--panel)}
+.links{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.lk{display:flex;flex-direction:column;gap:6px;padding:26px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:inherit;text-decoration:none;transition:.2s}
+.lk:hover,.lk:focus-visible{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 18px 40px -18px var(--glow);outline:none}
+.lk .tag{font:500 11px "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--hot)}
+.lk b{font-family:"Unbounded";font-weight:500;font-size:20px}
+.lk span.d{color:var(--dim);font-size:15px}
+.lk .go{margin-top:auto;padding-top:14px}
+@media (max-width:760px){.feats,.gal,.links{grid-template-columns:1fr}}
+</style>
+<script>try{var s=null;try{s=localStorage.getItem("theme")}catch(e){}document.documentElement.setAttribute("data-theme",s==="light"?"light":"dark")}catch(e){}</script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="rv" style="animation-delay:.05s">
+    <a class="logo" href="/" data-i18n="k1">дед<i>/</i>сек</a>
+    <span class="nav-r">
+      <a class="back" href="/" data-i18n="k4">← сите проекти</a>
+      <span class="pill" role="group" aria-label="Тема"><button data-th="light" aria-pressed="false" aria-label="Светла тема / Light theme" title="Светла тема / Light theme"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></button><button data-th="dark" aria-pressed="true" aria-label="Темна тема / Dark theme" title="Темна тема / Dark theme"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z"/></svg></button></span>
+      <span class="pill" role="group" aria-label="Јазик / Language"><button data-lang="mk" aria-pressed="true" lang="mk">МК</button><button data-lang="en" aria-pressed="false" lang="en">EN</button></span>
+    </span>
+  </nav>
+
+  <header class="phero">
+    <div class="eyebrow rv" style="animation-delay:.15s" data-i18n="k8">проект · апликација за Windows</div>
+    <h1 class="rv" style="animation-delay:.25s"><span class="g" data-t="WSR">WSR</span></h1>
+    <p class="lead rv" style="animation-delay:.4s" data-i18n="k9"><b>Windows Sound Relay</b>: звукот од вашиот компјутер на секој звучник. Bluetooth, жичен, USB и HDMI, во еден синхронизиран звучен систем.</p>
+    <div class="cta rv" style="animation-delay:.55s">
+      <a class="btn p" href="/projects/wsr/" data-i18n="k10">Страница на производот →</a>
+      <a class="btn" href="https://terzijata.gumroad.com/wsr" target="_blank" rel="noopener" data-i18n="k11">Купи на Gumroad</a>
+    </div>
+    <div class="meta rv" style="animation-delay:.65s"><span class="chip">Windows 10 / 11</span><span class="chip" data-i18n="k12">еднократна лиценца</span><span class="chip" data-i18n="k13">30 мин пробно</span></div>
+  </header>
+
+  <section style="padding-top:8px">
+    <div class="vs rv" style="animation-delay:.75s" aria-hidden="true">
+      <div class="vs-col flat">
+        <span class="vs-h" data-i18n="k14">звук од компјутерот</span>
+        <i data-i18n="k15">Системски звук · 48 kHz · стерео</i><i data-i18n="k16">Игри</i><i data-i18n="k17">Филмови</i><i data-i18n="k18">Музика</i>
+      </div>
+      <div class="vs-arrow wsr-node">WSR</div>
+      <div class="vs-col grp">
+        <span class="vs-h" data-i18n="k19">звучници, во синхрон</span>
+        <div class="ses"><b>Bluetooth</b><small data-i18n="k21">Преден лев · 0 ms</small></div>
+        <div class="ses"><b data-i18n="k20">Жичен</b><small data-i18n="k22">Преден десен · 6 ms</small></div>
+        <div class="ses"><b>HDMI</b><small data-i18n="k23">Центар · 184 ms</small></div>
+        <div class="ses"><b>USB</b><small data-i18n="k24">Сабвуфер · 196 ms</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sh"><span class="n">01</span><h2 data-i18n="k25">што прави</h2></div>
+    <div class="feats">
+      <div class="feat"><b data-i18n="k26">Синхронизација</b><p data-i18n="k27">Секој звучник се усогласува, па звукот стигнува во исто време.</p></div>
+      <div class="feat"><b data-i18n="k28">Опкружувачки звук</b><p data-i18n="k29">Доделете улога на секој звучник и добијте опкружувачки звук од звучниците што ги имате.</p></div>
+      <div class="feat"><b data-i18n="k30">Звук по звучник</b><p data-i18n="k31">Еквилајзер и јачина за секој звучник посебно.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sh"><span class="n">02</span><h2 data-i18n="k32">како работи</h2></div>
+    <div class="steps"><div class="step"><span>01</span><b data-i18n="k33">Изберете извор</b><p data-i18n="k34">WSR го снима системскиот звук на компјутерот.</p></div><div class="step"><span>02</span><b data-i18n="k35">Додајте звучници</b><p data-i18n="k36">Bluetooth, жични, USB и HDMI звучници се појавуваат сами.</p></div><div class="step"><span>03</span><b data-i18n="k37">Доделете улоги</b><p data-i18n="k38">Секој звучник добива улога и доцнење, па сите свират во исто време.</p></div></div>
+  </section>
+
+  <section>
+    <div class="sh"><span class="n">03</span><h2 data-i18n="k39">линкови</h2></div>
+    <div class="links">
+      <a class="lk" href="/projects/wsr/"><span class="tag" data-i18n="k40">документација</span><b data-i18n="k41">Страница на WSR</b><span class="d" data-i18n="k42">Целосната страница со водичи, прашања и услови.</span><span class="go" data-i18n="k6">отвори</span></a>
+      <a class="lk" href="https://terzijata.gumroad.com/wsr" target="_blank" rel="noopener"><span class="tag" data-i18n="k43">продавница</span><b>Gumroad</b><span class="d" data-i18n="k44">Купување и пробна верзија.</span><span class="go" data-i18n="k6">отвори</span></a>
+    </div>
+  </section>
+
+  <footer><span data-i18n="k5">© 2026 дедсек</span><a class="back" href="/" data-i18n="k4">← сите проекти</a></footer>
+</div>
+<script>window.PAGE_T={"en": {"k1": "ded<i>/</i>sec", "k2": "dark", "k3": "light", "k4": "← all projects", "k5": "© 2026 dedsec", "k6": "open", "docTitle": "WSR | dedsec", "k8": "project · Windows app", "k9": "<b>Windows Sound Relay</b>: your PC's sound on every speaker. Bluetooth, wired, USB and HDMI, in one synced sound system.", "k10": "Product page →", "k11": "Buy on Gumroad", "k12": "one-time license", "k13": "30-minute free trial", "k14": "PC sound", "k15": "System audio · 48 kHz · stereo", "k16": "Games", "k17": "Movies", "k18": "Music", "k19": "speakers, in sync", "k20": "Wired", "k21": "Front left · 0 ms", "k22": "Front right · 6 ms", "k23": "Centre · 184 ms", "k24": "Subwoofer · 196 ms", "k25": "what it does", "k26": "Sync", "k27": "Every speaker is aligned, so the sound arrives at the same time.", "k28": "Surround sound", "k29": "Give each speaker a role and get surround sound from the speakers you already own.", "k30": "Sound per speaker", "k31": "An equalizer and volume for each speaker on its own.", "k32": "how it works", "k33": "Pick a source", "k34": "WSR captures the system audio of your computer.", "k35": "Add speakers", "k36": "Bluetooth, wired, USB and HDMI speakers show up on their own.", "k37": "Assign roles", "k38": "Each speaker gets a role and a delay, so they all play in time.", "k39": "links", "k40": "documentation", "k41": "WSR page", "k42": "The full page with guides, FAQ and terms.", "k43": "store", "k44": "Buying and the free trial.", "docDesc": "WSR (Windows Sound Relay): your PC's sound on every speaker, in sync. Bluetooth, wired, USB and HDMI. A dedsec project."}};</script>
+<script src="/assets/site.js?v=1"></script>
+</body>
+</html>
